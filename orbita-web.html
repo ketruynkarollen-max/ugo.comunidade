@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ebeef5" id="metaTheme">
+<meta name="description" content="Demonstração da interface U.GO Órbita — comunidade, foco e gamificação (conteúdo ilustrativo).">
+<title>U.GO · Órbita — Demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#12121c;--surface:#1e1e2e;--raised:#252535;--border:#2a2a3a;--subtle:rgba(255,255,255,0.05);
+  --orange:#FF6B00;--orange2:#FF9500;--orange-glow:rgba(255,107,0,0.28);--orange-subtle:rgba(255,107,0,0.11);
+  --gold:#FFD700;--gold-sub:rgba(255,215,0,0.14);
+  --blue:#4a90d9;--blue-sub:rgba(74,144,217,0.14);
+  --green:#4ade80;--green-sub:rgba(74,222,128,0.13);
+  --purple:#c084fc;--purple-sub:rgba(192,132,252,0.14);
+  --red:#f87171;--yellow:#facc15;
+  --t1:#fff;--t2:#888;--t3:#555;
+  --grad-o:linear-gradient(135deg,#FF6B00,#FF9500);
+  --grad-gold:linear-gradient(135deg,#FFD700,#FF8C00);
+  --grad-xp:linear-gradient(90deg,#FF6B00,#FFD700);
+  --grad-blue:linear-gradient(90deg,#4a90d9,#7ab8f5);
+  --grad-green:linear-gradient(90deg,#4ade80,#22d3ee);
+  --shadow-orange:0 0 20px rgba(255,107,0,0.4);
+  --shadow-gold:0 0 16px rgba(255,215,0,0.35);
+  --page-bg:#0a0a12;
+  --track-bg:#1a1a28;
+  --hero-mask:linear-gradient(to bottom,transparent 20%,rgba(18,18,28,.92));
+  --fut-bg:#161622;
+  --bnav-bg:rgba(14,14,22,0.96);
+  --snav-bg:linear-gradient(180deg,rgba(10,10,18,.94) 60%,transparent);
+  --phone-shadow:0 24px 64px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);
+  --pill-on-border:rgba(255,107,0,.5);
+}
+
+[data-theme="light"]{
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --raised:#f0f2f7;
+  --border:#d8dee9;
+  --subtle:rgba(15,25,50,0.06);
+  --page-bg:#e6eaf2;
+  --track-bg:#d4dae6;
+  --fut-bg:#e4e8f0;
+  --hero-mask:linear-gradient(to bottom,transparent 25%,rgba(255,255,255,.97));
+  --bnav-bg:rgba(255,255,255,.94);
+  --snav-bg:linear-gradient(180deg,rgba(255,255,255,.96) 65%,transparent);
+  --phone-shadow:0 4px 32px rgba(20,30,55,.08),0 0 0 1px rgba(0,0,0,.05);
+  --t1:#12111a;
+  --t2:#5c5a68;
+  --t3:#8f8d9a;
+  --orange:#e05500;
+  --orange2:#ff7a1a;
+  --orange-glow:rgba(224,85,0,0.2);
+  --orange-subtle:rgba(255,107,0,0.12);
+  --gold:#c9a000;
+  --gold-sub:rgba(201,160,0,0.14);
+  --blue:#2f7bc8;
+  --blue-sub:rgba(47,123,200,0.12);
+  --green:#22a85a;
+  --green-sub:rgba(34,168,90,0.11);
+  --purple:#945ad4;
+  --purple-sub:rgba(148,90,212,0.12);
+  --grad-o:linear-gradient(135deg,#e05500,#ff8c38);
+  --grad-gold:linear-gradient(135deg,#d4a800,#e07000);
+  --grad-xp:linear-gradient(90deg,#e05500,#d4a800);
+  --grad-blue:linear-gradient(90deg,#2f7bc8,#5aa8f0);
+  --grad-green:linear-gradient(90deg,#22a85a,#1eb8c4);
+  --shadow-orange:0 4px 20px rgba(224,85,0,0.25);
+  --shadow-gold:0 4px 16px rgba(201,160,0,0.25);
+  --pill-on-border:rgba(224,85,0,.42);
+}
+[data-theme="light"] .hugo{
+  background:linear-gradient(135deg,rgba(255,107,0,0.07),rgba(255,149,0,0.03));
+  border-color:rgba(224,85,0,0.2);
+}
+[data-theme="light"] .gbar{
+  background:linear-gradient(135deg,rgba(201,160,0,0.08),rgba(255,107,0,0.05));
+  border-color:rgba(201,160,0,0.22);
+}
+[data-theme="light"] .hugo-prev{
+  background:linear-gradient(135deg,rgba(255,107,0,0.05),transparent);
+  border-color:rgba(224,85,0,0.22);
+}
+[data-theme="light"] #pw-universo .hbg{background:linear-gradient(135deg,#e3f4e8,#dbeaf8)!important}
+[data-theme="light"] #pw-universo .htitle{color:var(--t1)}
+[data-theme="light"] #pw-universo .hmeta{color:var(--t2)}
+[data-theme="light"] #pw-universo .back-btn{background:rgba(255,255,255,.92);color:var(--t1);border:1px solid var(--border)}
+[data-theme="light"] #pw-universo .hemoji{opacity:.4}
+
+@media (prefers-reduced-motion:reduce){
+  .xpfill{animation:none!important;width:68%!important}
+  .dot1,.dot2,.dot3,.sday.today{animation:none!important}
+  .web-app .pw{transition:none!important}
+  .web-app .pw.on .xpbar,.web-app .pw.on .sr,.web-app .pw.on .sinal,.web-app .pw.on .hugo,
+  .web-app .pw.on .ecard,.web-app .pw.on .ccard,.web-app .pw.on .fcard,.web-app .pw.on .ucard,
+  .web-app .pw.on .gbar,.web-app .pw.on .post,.web-app .pw.on .dcard,.web-app .pw.on .lbrow,
+  .web-app .pw.on .msgcard,.web-app .pw.on .progcard,.web-app .pw.on .mission-card,
+  .web-app .pw.on .dualcard,.web-app .pw.on .podium,.web-app .pw.on .prof-hero,
+  .web-app .pw.on .prof-stats,.web-app .pw.on .searchbar,.web-app .pw.on .igrp,
+  .web-app .pw.on .btnfull,.web-app .pw.on .hugo-prev{animation:none!important}
+  .web-app .ucard:hover,.web-app .dcard:hover,.web-app .ecard:hover,.web-app .ccard:hover,
+  .web-app .fcard:hover,.web-app .post:hover{transform:none!important}
+}
+
+body{font-family:'Inter',sans-serif;background:var(--page-bg);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 60px;gap:20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── Header ── */
+.ph{text-align:center}
+.ph h1{font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--orange);text-transform:uppercase;margin-bottom:3px}
+.ph p{font-size:12px;color:var(--t2)}
+
+/* ── Nav pills ── */
+.snav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;position:sticky;top:12px;z-index:200;padding:8px}
+.pill{padding:7px 15px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:rgba(30,30,46,0.85);backdrop-filter:blur(12px);color:var(--t2);transition:all 150ms;white-space:nowrap}
+.pill.on,.pill:hover{background:var(--orange);color:#fff;border-color:transparent;box-shadow:0 0 14px var(--orange-glow)}
+
+/* ── Screens grid ── */
+.grid{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+
+/* ── Phone ── */
+.pw{display:none;flex-direction:column;align-items:center;gap:8px}
+.pw.on{display:flex}
+.plabel{font-size:10px;font-weight:700;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase}
+.phone{width:375px;border-radius:44px;background:var(--bg);box-shadow:0 40px 80px rgba(0,0,0,0.8),0 0 0 1px rgba(255,255,255,0.06);overflow:hidden;display:flex;flex-direction:column;position:relative;min-height:812px}
+
+/* ── Status bar ── */
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 0;font-size:11px;font-weight:700;color:var(--t1);flex-shrink:0}
+.sb-r{display:flex;gap:5px;font-size:10px}
+
+/* ── Scroll area ── */
+.sc{flex:1;overflow-y:auto;padding-bottom:88px;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+
+/* ── Bottom nav ── */
+.bnav{position:absolute;bottom:0;left:0;right:0;height:84px;background:var(--bnav-bg);backdrop-filter:blur(24px);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:0 8px 18px}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:700;color:var(--t3);cursor:pointer;transition:color 150ms}
+.ni.on{color:var(--orange)}
+.ni svg{width:21px;height:21px}
+.fab{width:50px;height:50px;border-radius:999px;background:var(--grad-o);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-orange);cursor:pointer;flex-shrink:0}
+.fab svg{width:22px;height:22px;color:#fff}
+
+/* ── XP Bar ── */
+.xpbar{margin:12px 16px 0;background:var(--surface);border-radius:14px;padding:14px 16px;border:1px solid var(--subtle)}
+.xph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.xplbl{font-size:10px;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:1px}
+.xpval{font-size:11px;font-weight:700;color:var(--t2)}
+.xptrack{height:8px;border-radius:999px;background:var(--track-bg);position:relative;overflow:visible}
+.xpfill{height:100%;border-radius:999px;background:var(--grad-xp);animation:xpfill .8s ease-out forwards}
+.xpdot{width:13px;height:13px;border-radius:999px;background:var(--orange);border:2px solid var(--bg);position:absolute;top:50%;transform:translate(50%,-50%);right:32%}
+
+/* ── Stats row ── */
+.sr{display:flex;gap:8px;margin:10px 16px 0}
+.sc2{flex:1;background:var(--surface);border-radius:14px;padding:11px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--subtle)}
+.sv{font-size:17px;font-weight:900;color:var(--orange)}
+.sv.g{color:var(--gold)}.sv.b{color:var(--blue)}.sv.gr{color:var(--green)}
+.sl{font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}
+
+/* ── Sinal ── */
+.sinal{margin:10px 16px 0;background:var(--surface);border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:9px;border:1px solid var(--subtle)}
+.dots{display:flex;gap:4px}
+.dot{width:6px;height:6px;border-radius:999px}
+.dot1{background:var(--green);animation:dpulse 2s ease-in-out infinite}
+.dot2{background:var(--orange);animation:dpulse 2s ease-in-out infinite .3s}
+.dot3{background:var(--blue);animation:dpulse 2s ease-in-out infinite .6s}
+.sinalt{font-size:11px;font-weight:600;color:var(--t2);flex:1}
+.sinalt b{color:var(--green)}
+
+/* ── Hugo msg ── */
+.hugo{margin:10px 16px 0;background:linear-gradient(135deg,rgba(255,107,0,0.1),rgba(255,149,0,0.05));border:1px solid rgba(255,107,0,0.22);border-radius:16px;padding:13px 15px;display:flex;gap:11px;align-items:flex-start}
+.hav{width:34px;height:34px;border-radius:999px;background:var(--grad-o);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.hlbl{font-size:9px;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.htxt{font-size:12px;font-weight:600;color:var(--t1);line-height:1.5}
+
+/* ── Section title ── */
+.stitle{font-size:15px;font-weight:800;color:var(--t1);padding:16px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.sall{font-size:11px;font-weight:700;color:var(--orange);cursor:pointer}
+
+/* ── Chip ── */
+.chip{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700}
+.co{background:var(--orange-subtle);color:var(--orange2)}
+.cg{background:var(--green-sub);color:var(--green)}
+.cb{background:var(--blue-sub);color:var(--blue)}
+.cgold{background:var(--gold-sub);color:var(--gold)}
+.cp{background:var(--purple-sub);color:var(--purple)}
+
+/* ── Avatar ── */
+.av{border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--orange);flex-shrink:0;background:var(--raised)}
+.a32{width:32px;height:32px;font-size:12px}
+.a36{width:36px;height:36px;font-size:14px}
+.a40{width:40px;height:40px;font-size:15px}
+.a44{width:44px;height:44px;font-size:16px}
+.a52{width:52px;height:52px;font-size:18px}
+.a60{width:60px;height:60px;font-size:20px}
+
+/* ── Espelho card ── */
+.ecard{margin:0 16px 10px;background:var(--surface);border:1px solid rgba(255,107,0,0.18);border-radius:18px;padding:15px;position:relative;overflow:hidden}
+.eglow{position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:999px;background:rgba(255,107,0,0.1);filter:blur(24px)}
+.eh{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.etitle{font-size:13px;font-weight:800;color:var(--t1);flex:1}
+.eusers{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.evs{font-size:12px;font-weight:900;color:var(--t3);flex:1;text-align:center}
+.eu{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.eu.me{align-items:flex-start}.eu.them{align-items:flex-end}
+.elbl{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.elbl.me{color:var(--orange)}.elbl.them{color:var(--blue)}
+.ename{font-size:12px;font-weight:700;color:var(--t1)}
+.estr{font-size:11px;color:var(--t2)}
+.etrack{height:5px;border-radius:999px;background:var(--track-bg)}
+.efill{height:100%;border-radius:999px;background:var(--grad-o)}
+.emsg{margin-top:10px;padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:10px;font-size:12px;font-weight:600;color:var(--t2);line-height:1.5;font-style:italic}
+.edays{display:flex;justify-content:flex-end;margin-top:8px;font-size:10px;font-weight:700;color:var(--t3)}
+
+/* ── Streak circles ── */
+.strrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.strbadge{display:flex;align-items:center;gap:5px;background:var(--grad-o);padding:4px 11px;border-radius:999px;font-size:10px;font-weight:800;color:#fff}
+.strcnt{font-size:13px;font-weight:800;color:var(--t1)}
+.strdays{display:flex;gap:5px}
+.sday{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sdlbl{font-size:8px;font-weight:700;color:var(--t3);text-transform:uppercase}
+.sc3{width:31px;height:31px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.done{background:var(--grad-o);color:#fff}
+.today{background:var(--grad-o);color:#fff;animation:spulse 2s ease-in-out infinite}
+.fut{background:var(--fut-bg);border:1px solid var(--border);color:var(--t3);opacity:.5}
+
+/* ── Universe card (list) ── */
+.ucard{margin:0 16px 8px;background:var(--surface);border-radius:16px;overflow:hidden;border:1px solid var(--subtle);cursor:pointer}
+.ustripe{height:3px}
+.ubody{padding:13px 15px;display:flex;align-items:center;gap:11px}
+.uicon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.uname{font-size:13px;font-weight:800;color:var(--t1);margin-bottom:1px}
+.umeta{font-size:10px;font-weight:600;color:var(--t2)}
+.uright{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.uhlt{width:7px;height:7px;border-radius:999px;animation:dpulse 2s ease-in-out infinite}
+.hg{background:var(--green)}.ho{background:var(--orange)}
+
+/* ── Constela card ── */
+.ccard{margin:0 16px 10px;background:var(--surface);border-radius:16px;padding:14px 15px;border:1px solid rgba(74,144,217,0.18)}
+.cch{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.cct{font-size:13px;font-weight:800;color:var(--t1);flex:1}
+.ccd{font-size:11px;font-weight:700;color:var(--blue)}
+.cavs{display:flex;margin-bottom:7px}
+.cav{width:27px;height:27px;border-radius:999px;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;margin-left:-6px}
+.cav:first-child{margin-left:0}
+.cmeta{font-size:11px;font-weight:600;color:var(--t2);margin-bottom:8px}
+.cmission{background:rgba(74,144,217,0.07);border:1px solid rgba(74,144,217,0.14);border-radius:10px;padding:8px 11px}
+.cmlbl{font-size:9px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px;opacity:.8}
+.cmtxt{font-size:12px;font-weight:600;color:var(--blue);line-height:1.5}
+
+/* ── Farol card ── */
+.fcard{margin:0 16px 10px;background:var(--surface);border:1px solid rgba(255,215,0,0.18);border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:11px}
+.ficon{width:42px;height:42px;border-radius:12px;background:rgba(255,215,0,0.1);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.finfo{flex:1}
+.flbl{font-size:9px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+.ftxt{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:1px}
+.fsub{font-size:11px;font-weight:600;color:var(--t2)}
+
+/* ── Galaxia ── */
+.gbar{margin:10px 16px 0;background:linear-gradient(135deg,rgba(255,215,0,0.07),rgba(255,107,0,0.06));border:1px solid rgba(255,215,0,0.14);border-radius:14px;padding:12px 15px;display:flex;align-items:center;gap:11px}
+.gnum{font-size:20px;font-weight:900;color:var(--gold)}
+.gtxt{flex:1}
+.gh{font-size:12px;font-weight:800;color:var(--t1);margin-bottom:1px}
+.gs{font-size:11px;font-weight:600;color:var(--t2)}
+
+/* ── Buttons ── */
+.btn{padding:9px 16px;border-radius:999px;font-size:12px;font-weight:800;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+.bto{background:var(--grad-o);color:#fff}
+.btg{background:rgba(255,255,255,0.06);color:var(--t1)}
+.btout{background:transparent;color:var(--orange);border:1px solid rgba(255,107,0,0.35)}
+.btgold{background:var(--grad-gold);color:#000}
+.btnfull{width:calc(100%-32px);margin:0 16px;padding:15px;border-radius:16px;font-size:14px;font-weight:800;border:none;cursor:pointer;background:var(--grad-o);color:#fff;box-shadow:0 4px 20px var(--orange-glow);font-family:'Inter',sans-serif}
+
+/* ── Progress ── */
+.pt{height:5px;border-radius:999px;background:var(--track-bg);overflow:hidden}
+.pf{height:100%;border-radius:999px;background:var(--grad-o)}
+.pf.b{background:var(--grad-blue)}
+.pf.g{background:var(--grad-green)}
+
+/* ── UNIVERSE DETAIL HERO ── */
+.hero{height:148px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.hbg{position:absolute;inset:0}
+.hov{position:absolute;inset:0;background:var(--hero-mask)}
+.hemoji{position:absolute;top:16px;left:18px;font-size:44px;opacity:.55}
+.htitle{font-size:20px;font-weight:900;color:#fff;position:relative;margin-bottom:3px}
+.hmeta{font-size:12px;font-weight:600;color:rgba(255,255,255,.55);position:relative}
+.back-btn{position:absolute;top:52px;left:16px;width:32px;height:32px;border-radius:999px;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;cursor:pointer}
+
+/* ── Leaderboard ── */
+.lbrow{display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:12px;margin:0 16px 3px}
+.lbrow.me{background:var(--orange-subtle);border:1px solid rgba(255,107,0,0.18)}
+.lbrank{font-size:12px;font-weight:800;color:var(--t3);width:18px;text-align:center}
+.lbrank.me{color:var(--orange)}
+.lbinfo{flex:1}
+.lbname{font-size:13px;font-weight:700;color:var(--t1)}
+.lbstr{font-size:10px;font-weight:600;color:var(--t3)}
+.lbxp{font-size:13px;font-weight:800;color:var(--orange)}
+.lbdelta{font-size:10px;font-weight:700}
+.up{color:var(--green)}.dn{color:var(--red)}
+
+/* ── Post ── */
+.post{margin:0 16px 10px;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--subtle)}
+.posth{display:flex;align-items:center;gap:9px;padding:11px 13px 7px}
+.postinfo{flex:1}
+.postu{font-size:12px;font-weight:700;color:var(--t1)}
+.postt{font-size:10px;font-weight:600;color:var(--t3)}
+.postimg{width:100%;height:130px;display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--raised)}
+.postbody{padding:9px 13px}
+.posttitle{font-size:13px;font-weight:800;color:var(--t1);margin-bottom:3px}
+.posttxt{font-size:11px;font-weight:600;color:var(--t2);line-height:1.5}
+.postact{display:flex;gap:14px;padding:9px 13px;border-top:1px solid var(--border)}
+.pa{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--t3);cursor:pointer}
+.pa.liked{color:var(--orange)}
+
+/* ── PROFILE ── */
+.prof-hero{padding:24px 20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
+.prof-back{position:absolute;top:24px;left:16px;font-size:20px;color:var(--t1);cursor:pointer}
+.prof-follow{position:absolute;top:24px;right:16px}
+.prof-name{font-size:18px;font-weight:900;color:var(--t1)}
+.prof-sub{font-size:12px;font-weight:600;color:var(--t2)}
+.prof-stats{display:flex;gap:0;width:100%;margin-top:4px}
+.pstat{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 0;border-right:1px solid var(--border)}
+.pstat:last-child{border-right:none}
+.psv{font-size:16px;font-weight:900;color:var(--orange)}
+.psl{font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}
+
+/* ── Input ── */
+.igrp{margin:0 16px 13px}
+.ilbl{font-size:10px;font-weight:800;color:var(--t2);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.ifield{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 15px;font-size:13px;font-weight:600;color:var(--t1);font-family:'Inter',sans-serif}
+.ifield:focus{outline:none;border-color:var(--orange)}
+.ifield::placeholder{color:var(--t3)}
+.emoji-row{display:flex;gap:7px;flex-wrap:wrap;margin:0 16px 13px}
+.emopt{width:42px;height:42px;border-radius:11px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all 150ms}
+.emopt.on{border-color:var(--orange);background:var(--orange-subtle)}
+.trow{display:flex;gap:7px;margin:0 16px 13px}
+.topt{flex:1;padding:9px;border-radius:11px;text-align:center;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--border);color:var(--t2);background:var(--surface);transition:all 150ms}
+.topt.on{border-color:var(--orange);color:var(--orange);background:var(--orange-subtle)}
+.paid-note{margin:-4px 16px 13px;padding:9px 13px;background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.18);border-radius:10px}
+.pn1{font-size:10px;font-weight:700;color:var(--gold);margin-bottom:2px}
+.pn2{font-size:11px;font-weight:600;color:var(--t2)}
+.hugo-prev{margin:0 16px 14px;background:linear-gradient(135deg,rgba(255,107,0,0.07),transparent);border:1px dashed rgba(255,107,0,0.25);border-radius:14px;padding:13px}
+.hplbl{font-size:9px;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.hpf{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.hpfi{font-size:13px}.hpft{font-size:11px;font-weight:600;color:var(--t2)}
+
+/* ── Discover card ── */
+.dcard{margin:0 16px 10px;background:var(--surface);border-radius:16px;padding:13px 15px;border:1px solid var(--subtle)}
+.dch{display:flex;align-items:flex-start;gap:11px;margin-bottom:8px}
+.dicon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.dname{font-size:13px;font-weight:800;color:var(--t1);margin-bottom:2px}
+.dcreator{font-size:10px;font-weight:600;color:var(--t2);margin-bottom:5px}
+.ddesc{font-size:11px;font-weight:600;color:var(--t2);line-height:1.5;margin-bottom:9px}
+.dfoot{display:flex;align-items:center;justify-content:space-between}
+.dstats{display:flex;gap:10px}
+.dst{font-size:10px;font-weight:700;color:var(--t3)}
+
+/* ── Espelho detail ── */
+.edh{padding:20px 20px 14px;text-align:center}
+.edavs{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
+.edvs{font-size:13px;font-weight:900;color:var(--t3)}
+.edtitle{font-size:17px;font-weight:900;color:var(--t1);margin-bottom:3px}
+.edsub{font-size:12px;font-weight:600;color:var(--t2)}
+.edpill{display:inline-flex;padding:4px 11px;border-radius:999px;background:var(--orange-subtle);border:1px solid rgba(255,107,0,0.2);font-size:11px;font-weight:700;color:var(--orange);margin-top:7px}
+.dualcard{margin:0 16px 10px;background:var(--surface);border-radius:16px;padding:14px 15px;border:1px solid var(--subtle)}
+.dualtitle{font-size:10px;font-weight:800;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px}
+.dualrow{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.dualrow:last-child{margin-bottom:0}
+.duallbl{font-size:10px;font-weight:700;width:30px}
+.duallbl.me{color:var(--orange)}.duallbl.them{color:var(--blue)}
+.dualval{font-size:12px;font-weight:800;width:44px;text-align:right}
+.dualval.me{color:var(--orange)}.dualval.them{color:var(--blue)}
+.msgcard{margin:0 16px 10px;background:var(--surface);border-radius:16px;padding:14px 15px;border:1px solid var(--subtle)}
+.msglist{display:flex;flex-direction:column;gap:9px;margin-bottom:10px}
+.mb{max-width:78%;padding:9px 13px;border-radius:13px;font-size:12px;font-weight:600;line-height:1.5}
+.mb.me{align-self:flex-end;background:var(--orange);color:#fff;border-bottom-right-radius:3px}
+.mb.them{align-self:flex-start;background:var(--raised);color:var(--t1);border-bottom-left-radius:3px}
+.msgrow{display:flex;gap:8px;align-items:center;padding-top:9px;border-top:1px solid var(--border)}
+.msginp{flex:1;background:var(--raised);border:1px solid var(--border);border-radius:999px;padding:9px 15px;font-size:12px;font-weight:600;color:var(--t1);font-family:'Inter',sans-serif}
+.msginp::placeholder{color:var(--t3)}
+.msgsend{width:34px;height:34px;border-radius:999px;background:var(--grad-o);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px}
+
+/* ── Constelação detail ── */
+.constd-hero{padding:20px 16px 14px}
+.constd-title{font-size:20px;font-weight:900;color:var(--t1);margin-bottom:3px}
+.constd-sub{font-size:12px;font-weight:600;color:var(--t2);margin-bottom:12px}
+.progcard{margin:0 16px 10px;background:var(--surface);border-radius:16px;padding:14px 15px;border:1px solid rgba(74,144,217,0.18)}
+.pc-title{font-size:12px;font-weight:800;color:var(--blue);margin-bottom:10px}
+.pc-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.pc-row:last-child{margin-bottom:0}
+.pcrname{font-size:12px;font-weight:700;color:var(--t1);width:72px}
+.pcr{flex:1}
+.pcrval{font-size:12px;font-weight:800;color:var(--blue);width:28px;text-align:right}
+.mission-card{margin:0 16px 10px;background:rgba(74,144,217,0.06);border:1px solid rgba(74,144,217,0.16);border-radius:16px;padding:14px 15px}
+.mc-lbl{font-size:9px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.mc-title{font-size:14px;font-weight:900;color:var(--t1);margin-bottom:5px}
+.mc-desc{font-size:12px;font-weight:600;color:var(--t2);line-height:1.5;margin-bottom:10px}
+.mc-xp{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(74,144,217,0.14);font-size:11px;font-weight:800;color:var(--blue)}
+
+/* ── Forum / Post detail ── */
+.fd-header{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.fd-user{flex:1}
+.fd-name{font-size:14px;font-weight:800;color:var(--t1)}
+.fd-time{font-size:11px;font-weight:600;color:var(--t3)}
+.fd-img{width:100%;height:180px;display:flex;align-items:center;justify-content:center;font-size:64px;background:var(--raised);position:relative;overflow:hidden}
+.fd-body{padding:13px 16px}
+.fd-title{font-size:16px;font-weight:900;color:var(--t1);margin-bottom:5px}
+.fd-txt{font-size:13px;font-weight:600;color:var(--t2);line-height:1.6;margin-bottom:10px}
+.fd-stats{display:flex;gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:12px}
+.fdstat{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 0;border-right:1px solid var(--border)}
+.fdstat:last-child{border-right:none}
+.fdsv{font-size:15px;font-weight:900;color:var(--orange)}
+.fdsl{font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase}
+.comment{display:flex;gap:9px;padding:9px 16px;border-bottom:1px solid var(--border)}
+.ctxt{font-size:12px;font-weight:600;color:var(--t2);line-height:1.5}
+.cuser{font-size:12px;font-weight:800;color:var(--t1);margin-bottom:2px}
+
+/* ── Search bar ── */
+.searchbar{margin:10px 16px 12px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:11px 15px;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--t3)}
+.ftabs{display:flex;gap:7px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
+.ftabs::-webkit-scrollbar{display:none}
+.ftab{padding:6px 13px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;border:1px solid var(--border);background:var(--surface);color:var(--t2)}
+.ftab.on{background:var(--orange);color:#fff;border-color:transparent}
+
+/* ── Verified ── */
+.ver{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:700;color:var(--gold);margin-left:3px}
+
+/* ── Animations ── */
+@keyframes xpfill{from{width:0}to{width:68%}}
+@keyframes spulse{0%,100%{box-shadow:0 0 8px rgba(255,107,0,0.4)}50%{box-shadow:0 0 20px rgba(255,107,0,0.8)}}
+@keyframes dpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+@keyframes tin{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* Toast */
+.toast{position:absolute;top:76px;left:50%;transform:translateX(-50%);background:var(--grad-o);color:#fff;padding:9px 18px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.5);animation:tin .4s ease-out;white-space:nowrap;z-index:50}
+
+/* Podium */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:16px 16px 4px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:6px}
+.podav{border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.pod1 .podav{width:62px;height:62px;font-size:22px;border:3px solid var(--gold);box-shadow:var(--shadow-gold)}
+.pod2 .podav,.pod3 .podav{width:50px;height:50px;font-size:18px}
+.pod2 .podav{border:2.5px solid var(--blue)}
+.pod3 .podav{border:2.5px solid var(--purple)}
+.podname{font-size:11px;font-weight:700;color:var(--t1)}
+.podxp{font-size:10px;font-weight:700;color:var(--t3)}
+.podblock{width:100%;border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:rgba(0,0,0,.4)}
+.pod1 .podblock{height:80px;background:var(--grad-gold)}
+.pod2 .podblock{height:56px;background:linear-gradient(135deg,#4a90d9,#2a6099)}
+.pod3 .podblock{height:44px;background:linear-gradient(135deg,#b06adb,#7a3a99)}
+
+/* ── Modo web: painel desktop, tema claro, barra inferior só no mobile ── */
+body.web-app{padding:0 0 40px;min-height:100vh;min-height:100dvh;gap:0}
+.web-app .ph{padding:20px 24px 12px;border-bottom:1px solid var(--border);background:var(--page-bg);width:100%;max-width:1200px;margin:0 auto;text-align:left}
+.web-app .web-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.web-app .web-brand{display:flex;align-items:center;gap:14px 18px;flex:1;min-width:0;isolation:isolate}
+.web-app .web-logo-wrap{
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  padding:4px 0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+.web-app .web-logo{display:block;height:64px;width:auto;vertical-align:middle}
+@media (min-width:480px){.web-app .web-logo{height:80px}}
+@media (min-width:900px){.web-app .web-logo{height:96px}}
+/* Fundo cinza-claro do PNG some no fundo da página */
+[data-theme="light"] .web-app .web-logo{mix-blend-mode:multiply;filter:none}
+[data-theme="dark"] .web-app .web-logo{mix-blend-mode:multiply;filter:brightness(2.25)saturate(1.12)}
+.web-app .web-brand-text{min-width:0;flex:1}
+.web-app .ph h1{font-size:12px;letter-spacing:2px;margin-bottom:4px}
+.web-app .web-brand-text h1{font-size:inherit;margin:0 0 6px;line-height:1.25;text-align:left}
+.web-app .web-kicker{font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--orange);text-transform:uppercase;display:block;margin-bottom:2px}
+.web-app .ph .web-product{display:block;font-size:18px;font-weight:900;letter-spacing:-.02em;color:var(--t1);text-transform:none;margin-top:0}
+.web-app .ph p{font-size:14px;color:var(--t2);max-width:36rem;margin:0;line-height:1.5}
+.theme-btn{
+  flex-shrink:0;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:inherit;
+  cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--t1);
+  box-shadow:0 1px 3px rgba(0,0,0,.06);transition:background .15s,border-color .15s
+}
+.theme-btn:hover{background:var(--raised)}
+.web-app .web-shell{
+  width:100%;max-width:1200px;margin:0 auto;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:var(--phone-shadow);
+}
+.web-app .snav{
+  position:sticky;top:0;z-index:200;padding:12px 20px 14px;background:var(--snav-bg);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);width:100%;max-width:1200px;margin:0 auto;
+  justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin
+}
+.web-app .web-shell .snav{
+  max-width:none;margin:0;
+  padding:10px 16px 8px;
+  border-radius:13px 13px 0 0;
+  background:var(--raised);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  border-bottom:1px solid var(--border);
+}
+.web-app .snav::-webkit-scrollbar{height:4px}
+.web-app .pill{
+  border-radius:8px;font-size:13px;font-weight:600;padding:9px 14px;
+  background:var(--surface);color:var(--t2);border:1px solid var(--border);
+  box-shadow:none
+}
+.web-app .pill:hover{background:var(--raised);color:var(--t1)}
+.web-app .pill.on,.web-app .pill.on:hover{
+  background:var(--orange-subtle);color:var(--orange);border-color:var(--pill-on-border);
+  box-shadow:none
+}
+.web-app button.pill{margin:0;font:inherit;line-height:1.2;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none}
+.web-app .grid{width:100%;max-width:1200px;margin:0 auto;padding:20px 24px 0}
+.web-app .web-shell .grid{
+  max-width:none;margin:0;
+  padding:0 14px 20px;
+  border-radius:0 0 13px 13px;
+}
+.web-app .web-shell .phone{
+  border-top-left-radius:0;
+  border-top-right-radius:0;
+  border-top:none;
+  box-shadow:none;
+}
+.web-app .pw{width:100%;max-width:none;margin:0;align-items:stretch}
+.web-app .plabel{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--t3);text-transform:uppercase;padding:0 4px 8px}
+.web-app .phone{
+  width:100%;max-width:100%;min-height:auto;
+  border-radius:14px;box-shadow:var(--phone-shadow);
+  border:1px solid var(--border);background:var(--bg)
+}
+.web-app .sb{display:none}
+.web-app .toast{top:56px}
+.web-app .sc{padding-bottom:96px;scrollbar-width:thin}
+.web-app .sc::-webkit-scrollbar{width:6px}
+.web-app .sc::-webkit-scrollbar-thumb{background:var(--border);border-radius:999px}
+@media (min-width:768px){
+  .web-app .bnav{display:none!important}
+  .web-app .sc{padding-bottom:32px!important}
+  .web-app .plabel{display:none}
+  .web-app .phone{border-radius:12px;min-height:min(78vh,900px)}
+  .web-app .web-shell .phone{border-radius:0 0 11px 11px}
+}
+@media (max-width:767px){
+  .web-app .ph{padding:16px 16px 10px}
+  .web-app .snav{padding:10px 12px}
+  .web-app .web-shell .snav{padding:8px 12px 6px}
+  .web-app .web-shell .grid{padding:0 10px 16px}
+  .web-app .pill{font-size:11px;padding:8px 11px}
+}
+@media (max-width:480px){
+  .web-app .phone{border-radius:0;border-left:none;border-right:none;box-shadow:none;min-height:100vh;min-height:100dvh}
+  .web-app .grid{padding:12px 0 0}
+  .web-app .snav{padding-left:10px;padding-right:10px}
+  .web-app .web-shell{border-radius:0;border-left:none;border-right:none;border:none;box-shadow:none}
+  .web-app .web-shell .snav{border-radius:0;padding:8px 10px 6px}
+  .web-app .web-shell .grid{padding:0 0 12px;border-radius:0}
+  .web-app .web-shell .phone{border-radius:0}
+}
+@media (min-width:900px){
+  .web-app .grid{padding:24px 32px 0}
+  .web-app .web-shell .grid{padding:0 22px 28px}
+  .web-app .phone{min-height:min(82vh,960px)}
+  body.web-app{padding-top:0}
+  .web-app .phone .sc{font-size:15px;line-height:1.45}
+  .web-app .stitle{font-size:16px}
+  .web-app .uname,.web-app .dname,.web-app .fd-title{font-size:14px}
+}
+.skip-link{
+  position:fixed;left:12px;top:12px;padding:10px 16px;background:var(--orange);color:#fff;font-weight:700;
+  font-size:13px;border-radius:8px;z-index:400;transform:translateY(-130%);transition:transform .2s
+}
+.skip-link:focus{transform:translateY(0);outline:2px solid var(--t1);outline-offset:2px}
+.web-app .pill:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.theme-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* ── Transição ao trocar de aba ── */
+.web-app .pw{opacity:0;transition:opacity .32s ease}
+.web-app .pw.on{opacity:1}
+
+/* ── Animação de entrada dos cards ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.web-app .pw.on .xpbar,
+.web-app .pw.on .sr,
+.web-app .pw.on .sinal,
+.web-app .pw.on .hugo,
+.web-app .pw.on .ecard,
+.web-app .pw.on .ccard,
+.web-app .pw.on .fcard,
+.web-app .pw.on .ucard,
+.web-app .pw.on .gbar,
+.web-app .pw.on .post,
+.web-app .pw.on .dcard,
+.web-app .pw.on .lbrow,
+.web-app .pw.on .msgcard,
+.web-app .pw.on .progcard,
+.web-app .pw.on .mission-card,
+.web-app .pw.on .dualcard,
+.web-app .pw.on .podium,
+.web-app .pw.on .prof-hero,
+.web-app .pw.on .prof-stats,
+.web-app .pw.on .searchbar,
+.web-app .pw.on .igrp,
+.web-app .pw.on .btnfull,
+.web-app .pw.on .hugo-prev{
+  animation:fadeUp .42s ease both;
+}
+.web-app .pw.on .xpbar{animation-delay:.04s}
+.web-app .pw.on .sr{animation-delay:.08s}
+.web-app .pw.on .sinal{animation-delay:.12s}
+.web-app .pw.on .hugo{animation-delay:.15s}
+.web-app .pw.on .ecard{animation-delay:.18s}
+.web-app .pw.on .ccard{animation-delay:.21s}
+.web-app .pw.on .fcard{animation-delay:.24s}
+.web-app .pw.on .ucard{animation-delay:.1s}
+.web-app .pw.on .gbar{animation-delay:.28s}
+.web-app .pw.on .post{animation-delay:.14s}
+.web-app .pw.on .dcard{animation-delay:.12s}
+.web-app .pw.on .podium{animation-delay:.16s}
+
+/* ── Hover polido nos cards ── */
+.web-app .ucard,.web-app .dcard,.web-app .ecard,.web-app .ccard,.web-app .fcard,.web-app .post{
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.web-app .ucard:hover,.web-app .dcard:hover,.web-app .ecard:hover,.web-app .ccard:hover,.web-app .fcard:hover,.web-app .post:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+[data-theme="dark"] .web-app .ucard:hover,[data-theme="dark"] .web-app .dcard:hover,[data-theme="dark"] .web-app .ecard:hover,[data-theme="dark"] .web-app .ccard:hover,[data-theme="dark"] .web-app .fcard:hover,[data-theme="dark"] .web-app .post:hover{
+  box-shadow:0 6px 24px rgba(0,0,0,.3);
+}
+
+/* ── Hover nos botões do mockup ── */
+.web-app .btn{transition:transform .15s ease,box-shadow .15s ease;cursor:pointer}
+.web-app .btn:hover{transform:translateY(-1px);box-shadow:0 3px 12px rgba(0,0,0,.1)}
+.web-app .btnfull{transition:transform .15s ease,box-shadow .15s ease}
+.web-app .btnfull:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--orange-glow)}
+.web-app .ni{transition:color .15s ease,transform .15s ease}
+.web-app .ni:hover{transform:translateY(-1px);color:var(--orange)}
+
+/* ── Transição de tema ── */
+body.web-app,
+.web-app .ph,
+.web-app .web-shell,
+.web-app .snav,
+.web-app .phone,
+.web-app .pill{
+  transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease,color .35s ease;
+}
+
+/* ── Scrollbar estilizada na shell ── */
+.web-app .web-shell{overflow:hidden}
+.web-app .web-shell .sc::-webkit-scrollbar{width:6px}
+.web-app .web-shell .sc::-webkit-scrollbar-track{background:transparent}
+.web-app .web-shell .sc::-webkit-scrollbar-thumb{background:var(--border);border-radius:999px}
+html{scroll-behavior:smooth}
+
+/* ── Rodapé ── */
+.web-footer{
+  width:100%;max-width:1200px;margin:28px auto 0;padding:16px 24px;
+  text-align:center;font-size:12px;font-weight:600;color:var(--t3);
+  border-top:1px solid var(--border);
+  letter-spacing:.3px;line-height:1.6;
+}
+.web-footer span{opacity:.7}
+
+/* ── Underline animada na aba ativa ── */
+.web-app .pill{position:relative}
+.web-app .pill::after{
+  content:'';position:absolute;bottom:-1px;left:50%;width:0;height:2px;
+  background:var(--orange);border-radius:2px;
+  transition:width .25s ease,left .25s ease;
+}
+.web-app .pill.on::after{width:60%;left:20%}
+
+/* ── Barra de progresso do auto-tour ── */
+.tour-bar{display:flex;align-items:center;gap:10px}
+.tour-btn{
+  padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;font-family:inherit;
+  cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--t1);
+  transition:background .15s,border-color .15s,color .15s;white-space:nowrap;
+}
+.tour-btn:hover{background:var(--raised)}
+.tour-btn.active{background:var(--orange-subtle);color:var(--orange);border-color:var(--pill-on-border)}
+.tour-progress{flex:1;height:3px;border-radius:2px;background:var(--track-bg);overflow:hidden;max-width:120px}
+.tour-fill{height:100%;width:0;background:var(--orange);border-radius:2px;transition:width .1s linear}
+.fs-btn{
+  padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;font-family:inherit;
+  cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--t1);
+  transition:background .15s;white-space:nowrap;
+}
+.fs-btn:hover{background:var(--raised)}
+.web-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ── Splash overlay ── */
+@keyframes splashFade{0%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.splash{
+  position:fixed;inset:0;z-index:999;
+  background:var(--page-bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  animation:splashFade 1.6s ease forwards;
+  pointer-events:none;
+}
+.splash-logo{height:72px;width:auto}
+[data-theme="light"] .splash-logo{mix-blend-mode:multiply}
+[data-theme="dark"] .splash-logo{mix-blend-mode:multiply;filter:brightness(2.25)saturate(1.12)}
+.splash-text{font-size:14px;font-weight:700;color:var(--t2);letter-spacing:1px}
+@keyframes splashDot{0%,100%{opacity:.3}50%{opacity:1}}
+.splash-dots span{display:inline-block;width:6px;height:6px;border-radius:999px;background:var(--orange);margin:0 3px}
+.splash-dots span:nth-child(1){animation:splashDot .9s ease infinite}
+.splash-dots span:nth-child(2){animation:splashDot .9s ease infinite .15s}
+.splash-dots span:nth-child(3){animation:splashDot .9s ease infinite .3s}
+
+/* ── Atalhos de teclado (tooltip) ── */
+.web-app .pill .key-hint{
+  position:absolute;top:-6px;right:-4px;
+  font-size:9px;font-weight:800;color:var(--t3);
+  background:var(--raised);border:1px solid var(--border);
+  border-radius:4px;padding:1px 4px;line-height:1.3;
+  opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.web-app:not(.touch) .pill:hover .key-hint,
+.web-app .pill:focus-visible .key-hint{opacity:1}
+</style>
+</head>
+<body class="web-app">
+
+<div class="splash" id="splash" aria-hidden="true">
+  <img class="splash-logo" src="assets/ugo-logo.png" alt="" width="220" height="72" />
+  <div class="splash-text">Órbita</div>
+  <div class="splash-dots"><span></span><span></span><span></span></div>
+</div>
+
+<a href="#conteudo-demo" class="skip-link" onclick="var m=document.getElementById('conteudo-demo');if(m){requestAnimationFrame(function(){m.focus();});}return true;">Ir para o conteúdo</a>
+<div id="tabLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<div class="ph">
+  <div class="web-head">
+    <div class="web-brand">
+      <div class="web-logo-wrap">
+        <img class="web-logo" src="assets/ugo-logo.png" width="336" height="108" alt="u.go" />
+      </div>
+      <div class="web-brand-text">
+        <h1><span class="web-kicker">Interactive Demo</span><span class="web-product">Órbita</span></h1>
+        <p>Gamified community platform — AI-driven accountability, social streaks & habit formation.<br><span style="font-size:12px;color:var(--t3)">Plataforma de comunidade gamificada com IA, accountability social e formação de hábitos.</span></p>
+      </div>
+    </div>
+    <div class="web-controls">
+      <div class="tour-bar">
+        <button type="button" class="tour-btn" id="tourBtn" aria-label="Auto-tour pelas seções">▶ Auto-tour</button>
+        <div class="tour-progress"><div class="tour-fill" id="tourFill"></div></div>
+      </div>
+      <button type="button" class="fs-btn" id="fsBtn" aria-label="Tela cheia">⛶ Fullscreen</button>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Alternar entre tema claro e escuro">Tema escuro</button>
+    </div>
+  </div>
+</div>
+
+<div class="web-shell">
+<nav class="snav" aria-label="Seções da demonstração" role="tablist">
+  <button type="button" class="pill on" role="tab" id="tab-home" aria-selected="true" aria-controls="pw-home" tabindex="0" data-screen="home" onclick="show('home',this)">Início<span class="key-hint">1</span></button>
+  <button type="button" class="pill" role="tab" id="tab-universo" aria-selected="false" aria-controls="pw-universo" tabindex="-1" data-screen="universo" onclick="show('universo',this)">Universo<span class="key-hint">2</span></button>
+  <button type="button" class="pill" role="tab" id="tab-forum" aria-selected="false" aria-controls="pw-forum" tabindex="-1" data-screen="forum" onclick="show('forum',this)">Post / fórum<span class="key-hint">3</span></button>
+  <button type="button" class="pill" role="tab" id="tab-espelho" aria-selected="false" aria-controls="pw-espelho" tabindex="-1" data-screen="espelho" onclick="show('espelho',this)">Espelho<span class="key-hint">4</span></button>
+  <button type="button" class="pill" role="tab" id="tab-const" aria-selected="false" aria-controls="pw-const" tabindex="-1" data-screen="const" onclick="show('const',this)">Constelação<span class="key-hint">5</span></button>
+  <button type="button" class="pill" role="tab" id="tab-farol" aria-selected="false" aria-controls="pw-farol" tabindex="-1" data-screen="farol" onclick="show('farol',this)">Farol<span class="key-hint">6</span></button>
+  <button type="button" class="pill" role="tab" id="tab-perfil" aria-selected="false" aria-controls="pw-perfil" tabindex="-1" data-screen="perfil" onclick="show('perfil',this)">Perfil<span class="key-hint">7</span></button>
+  <button type="button" class="pill" role="tab" id="tab-criar" aria-selected="false" aria-controls="pw-criar" tabindex="-1" data-screen="criar" onclick="show('criar',this)">Criar universo<span class="key-hint">8</span></button>
+  <button type="button" class="pill" role="tab" id="tab-descobrir" aria-selected="false" aria-controls="pw-descobrir" tabindex="-1" data-screen="descobrir" onclick="show('descobrir',this)">Descobrir<span class="key-hint">9</span></button>
+</nav>
+
+<main id="conteudo-demo" class="grid" tabindex="-1">
+
+<!-- ══════════════════════════════════
+     1. HOME
+══════════════════════════════════ -->
+<div class="pw on" id="pw-home" role="tabpanel" aria-labelledby="tab-home">
+  <div class="plabel">Órbita · Home</div>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><div class="sb-r"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="sc">
+
+      <!-- Greeting -->
+      <div style="padding:16px 16px 4px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px">Olá, Catarina 👋</div>
+          <div style="font-size:22px;font-weight:900;color:var(--t1);margin-top:2px">Seu Órbita</div>
+        </div>
+        <div style="position:relative;cursor:pointer">
+          <div class="av a40" style="border:2px solid var(--orange)">C</div>
+          <div style="position:absolute;bottom:-2px;right:-2px;width:13px;height:13px;border-radius:999px;background:var(--green);border:2px solid var(--bg)"></div>
+        </div>
+      </div>
+
+      <!-- XP -->
+      <div class="xpbar">
+        <div class="xph"><div class="xplbl">⚡ Nível 7 · Guerreira do Foco</div><div class="xpval">340 / 500 XP</div></div>
+        <div class="xptrack"><div class="xpfill" style="width:68%"></div><div class="xpdot"></div></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="sr">
+        <div class="sc2"><div class="sv">🔥 34</div><div class="sl">Dias</div></div>
+        <div class="sc2"><div class="sv g">340</div><div class="sl">XP</div></div>
+        <div class="sc2"><div class="sv b">#4</div><div class="sl">Liga</div></div>
+        <div class="sc2"><div class="sv gr">2</div><div class="sl">Universos</div></div>
+      </div>
+
+      <!-- Sinal -->
+      <div class="sinal" style="margin-top:10px">
+        <div class="dots"><div class="dot dot1"></div><div class="dot dot2"></div><div class="dot dot3"></div></div>
+        <div class="sinalt"><b>1.247 pessoas</b> em foco agora no Órbita</div>
+        <span style="font-size:17px">🌐</span>
+      </div>
+
+      <!-- HUGO -->
+      <div class="hugo" style="margin-top:10px">
+        <div class="hav">🤖</div>
+        <div><div class="hlbl">HUGO</div><div class="htxt">Seu Espelho completou 4 tarefas ontem. Você está 2 atrás. Que tal empatar hoje? 💪</div></div>
+      </div>
+
+      <!-- Espelho -->
+      <div class="stitle" style="padding-top:14px">🪞 Meu Espelho <span class="sall">Ver tudo</span></div>
+      <div class="ecard">
+        <div class="eglow"></div>
+        <div class="eh"><span style="font-size:14px">🪞</span><span class="etitle">Ciclo 28 dias</span><span class="chip co">Dia 12</span></div>
+        <div class="eusers">
+          <div class="eu me">
+            <div class="elbl me">Você</div>
+            <div class="av a40" style="border:2px solid var(--orange)">C</div>
+            <div class="ename">Catarina</div>
+            <div class="estr">🔥 34 dias</div>
+          </div>
+          <div class="evs">🪞</div>
+          <div class="eu them">
+            <div class="elbl them">Espelho</div>
+            <div class="av a40" style="border:2px solid var(--blue);background:var(--blue-sub);color:var(--blue)">R</div>
+            <div class="ename">Rafaela</div>
+            <div class="estr">🔥 36 dias</div>
+          </div>
+        </div>
+        <div style="margin-bottom:5px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:9px;font-weight:700;color:var(--orange)">Você · 18 tarefas</span>
+            <span style="font-size:9px;font-weight:700;color:var(--blue)">Rafaela · 22 tarefas</span>
+          </div>
+          <div class="pt"><div class="pf" style="width:45%"></div></div>
+        </div>
+        <div class="emsg">"Vou treinar mesmo com chuva. E você?" — Rafaela, 8:12</div>
+        <div class="edays">Faltam 16 dias · <span style="color:var(--orange);margin-left:4px">Renovar?</span></div>
+      </div>
+
+      <!-- Streak semanal -->
+      <div style="margin:0 16px 10px;background:var(--surface);border-radius:16px;padding:14px 15px;border:1px solid var(--subtle)">
+        <div class="strrow">
+          <div class="strbadge">🔥 Streak</div>
+          <div class="strcnt">34 dias seguidos</div>
+        </div>
+        <div class="strdays">
+          <div class="sday"><div class="sdlbl">Seg</div><div class="sc3 done">✓</div></div>
+          <div class="sday"><div class="sdlbl">Ter</div><div class="sc3 done">✓</div></div>
+          <div class="sday"><div class="sdlbl">Qua</div><div class="sc3 done">✓</div></div>
+          <div class="sday"><div class="sdlbl">Qui</div><div class="sc3 today">→</div></div>
+          <div class="sday"><div class="sdlbl">Sex</div><div class="sc3 fut">○</div></div>
+          <div class="sday"><div class="sdlbl">Sáb</div><div class="sc3 fut">○</div></div>
+          <div class="sday"><div class="sdlbl">Dom</div><div class="sc3 fut">○</div></div>
+        </div>
+      </div>
+
+      <!-- Constelação -->
+      <div class="stitle">✨ Constelação <span class="sall">Ver</span></div>
+      <div class="ccard">
+        <div class="cch"><span style="font-size:15px">🚀</span><span class="cct">Sprint de Foco · S2</span><span class="ccd">5 dias</span></div>
+        <div class="cavs">
+          <div class="cav" style="background:#e74c3c">A</div><div class="cav" style="background:#3498db">B</div>
+          <div class="cav" style="background:#2ecc71">C</div><div class="cav" style="background:#9b59b6">D</div>
+          <div class="cav" style="background:#f39c12">+3</div>
+        </div>
+        <div class="cmeta">7 pessoas · 5 completaram hoje</div>
+        <div class="cmission"><div class="cmlbl">🎯 Missão do HUGO</div><div class="cmtxt">Bloqueie 90 min sem notificações e registre o que conseguiu.</div></div>
+      </div>
+
+      <!-- Farol -->
+      <div class="stitle">🔦 Farol <span class="sall">Ver</span></div>
+      <div class="fcard">
+        <div class="ficon">🔦</div>
+        <div class="finfo">
+          <div class="flbl">HUGO encontrou</div>
+          <div class="ftxt">Marina está onde você estava há 60 dias</div>
+          <div class="fsub">Mudar de carreira · 2 semanas</div>
+        </div>
+        <button class="btn bto">Ser Farol</button>
+      </div>
+
+      <!-- Universos -->
+      <div class="stitle">🌍 Meus Universos <span class="sall">Ver todos</span></div>
+      <div class="ucard">
+        <div class="ustripe" style="background:var(--grad-o)"></div>
+        <div class="ubody">
+          <div class="uicon" style="background:var(--orange-subtle)">🏋️</div>
+          <div style="flex:1"><div class="uname">U.GO · Treino</div><div class="umeta">347 membros · Aberto</div></div>
+          <div class="uright"><div class="uhlt hg"></div><div style="font-size:9px;font-weight:700;color:var(--t3)">+12 hoje</div></div>
+        </div>
+      </div>
+      <div class="ucard">
+        <div class="ustripe" style="background:var(--grad-blue)"></div>
+        <div class="ubody">
+          <div class="uicon" style="background:var(--blue-sub)">📚</div>
+          <div style="flex:1"><div class="uname">Inglês em 90 Dias</div><div class="umeta">128 membros · Pago</div></div>
+          <div class="uright"><div class="uhlt hg"></div><div class="chip cgold" style="font-size:9px;padding:2px 7px">Criadora</div></div>
+        </div>
+      </div>
+
+      <!-- Galaxia -->
+      <div class="stitle">🌌 Galáxia</div>
+      <div class="gbar">
+        <span style="font-size:22px">🌌</span>
+        <div class="gtxt"><div class="gh">Hoje a comunidade U.GO</div><div class="gs">completou 47.382 tarefas juntos</div></div>
+        <div class="gnum">47k</div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <div class="bnav">
+      <div class="ni on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg><span>Órbita</span></div>
+      <div class="fab"><svg viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg><span>Universos</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg><span>Perfil</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     2. UNIVERSO DETALHE
+══════════════════════════════════ -->
+<div class="pw" id="pw-universo" role="tabpanel" aria-labelledby="tab-universo">
+  <div class="plabel">Universo · Detalhe</div>
+  <div class="phone">
+    <div class="sb" style="position:absolute;top:0;left:0;right:0;z-index:10;background:transparent"><span>9:41</span><div class="sb-r"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="sc" style="padding-bottom:88px">
+      <div class="hero">
+        <div class="hbg" style="background:linear-gradient(135deg,#0d2010,#101a0d)"></div>
+        <div class="hov"></div>
+        <div class="hemoji">🏋️</div>
+        <div class="back-btn">‹</div>
+        <div style="display:flex;align-items:flex-end;gap:10px;position:relative">
+          <div style="flex:1"><div class="htitle">U.GO · Treino</div><div class="hmeta">347 membros · Aberto · por @Victoria ✓</div></div>
+          <div class="chip cg">● Ativo</div>
+        </div>
+      </div>
+
+      <div class="sinal" style="margin-top:12px"><div class="dots"><div class="dot dot1"></div><div class="dot dot2"></div><div class="dot dot3"></div></div><div class="sinalt"><b>28 membros</b> em foco agora</div></div>
+
+      <div class="sr" style="margin-top:10px">
+        <div class="sc2"><div class="sv">🔥 24</div><div class="sl">Check-ins</div></div>
+        <div class="sc2"><div class="sv g">#4</div><div class="sl">Ranking</div></div>
+        <div class="sc2"><div class="sv b">720</div><div class="sl">XP Aqui</div></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="ftabs" style="margin-top:10px;padding:0 16px 10px">
+        <div class="ftab on">Feed</div>
+        <div class="ftab">Ranking</div>
+        <div class="ftab">Constelações</div>
+        <div class="ftab">Missões</div>
+      </div>
+
+      <div class="hugo"><div class="hav">🤖</div><div><div class="hlbl">Missão de hoje</div><div class="htxt">60% travou na consistência matinal. Registre seu treino antes das 10h e ganhe +80 XP bônus ⚡</div></div></div>
+
+      <!-- Post -->
+      <div class="stitle" style="padding-top:12px">📸 Feed <span class="sall">Ver mais</span></div>
+      <div class="post">
+        <div class="posth">
+          <div class="av a36" style="background:rgba(231,76,60,.18);color:#e74c3c">V</div>
+          <div class="postinfo"><div class="postu">Victoria <span class="chip cgold" style="font-size:9px;padding:2px 6px;margin-left:3px">🔦 Farol</span></div><div class="postt">Hoje · 07:23</div></div>
+          <span style="font-size:16px;color:var(--t3)">⋯</span>
+        </div>
+        <div class="postimg">🧘‍♀️</div>
+        <div class="postbody"><div class="posttitle">Yoga matinal — dia 24</div><div class="posttxt">30 min de corrida leve. Quem tá junto hoje? 🔥</div></div>
+        <div class="postact"><div class="pa liked">❤️ 34</div><div class="pa">💬 12</div><div class="pa">👏 Kudos</div></div>
+      </div>
+
+      <!-- Espelho do universo -->
+      <div class="stitle">🪞 Seu Espelho aqui <span class="chip co" style="font-size:9px">Ciclo 2</span></div>
+      <div class="ecard" style="margin-bottom:10px">
+        <div class="eglow"></div>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">
+          <div class="av a36" style="border:2px solid var(--orange)">C</div>
+          <div style="flex:1;font-size:11px;font-weight:600;color:var(--t2)">Você e <span style="color:var(--t1);font-weight:800">Carles</span> · 3 dias de streak compartilhado</div>
+          <div class="av a36" style="border:2px solid var(--blue);background:var(--blue-sub);color:var(--blue)">Ca</div>
+        </div>
+        <div class="pt"><div class="pf b" style="width:55%"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px">
+          <span style="font-size:9px;font-weight:700;color:var(--orange)">Você · 21 check-ins</span>
+          <span style="font-size:9px;font-weight:700;color:var(--blue)">Carles · 19</span>
+        </div>
+      </div>
+
+      <!-- Ranking -->
+      <div class="stitle">🏆 Pódio da Semana <span class="sall">Ver todos</span></div>
+      <div class="podium">
+        <div class="pod pod2">
+          <div class="podav" style="background:rgba(74,144,217,.2);color:var(--blue)">Ca</div>
+          <div class="podname">Carles</div><div class="podxp">1.032 XP</div>
+          <div class="podblock" style="width:100px">2</div>
+        </div>
+        <div class="pod pod1">
+          <div class="podav" style="background:rgba(231,76,60,.2);color:#e74c3c">V</div>
+          <div class="podname">Victoria</div><div class="podxp">1.240 XP</div>
+          <div class="podblock" style="width:100px">1</div>
+        </div>
+        <div class="pod pod3">
+          <div class="podav" style="background:rgba(46,204,113,.2);color:#2ecc71">Ma</div>
+          <div class="podname">Marcos</div><div class="podxp">980 XP</div>
+          <div class="podblock" style="width:100px">3</div>
+        </div>
+      </div>
+      <div class="lbrow me" style="margin-top:6px">
+        <div class="lbrank me">4</div>
+        <div class="av a32" style="border:1px solid var(--orange)">C</div>
+        <div class="lbinfo"><div class="lbname" style="color:var(--orange)">Você · Catarina</div><div class="lbstr">🔥 24 dias · 4 pts atrás de Marcos</div></div>
+        <div style="text-align:right"><div class="lbxp">720 XP</div><div class="lbdelta dn">▼ -1</div></div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <div class="bnav">
+      <div class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+      <div class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg><span>Órbita</span></div>
+      <div class="fab"><svg viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Universos</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg><span>Perfil</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     3. FORUM / POST DETALHE
+══════════════════════════════════ -->
+<div class="pw" id="pw-forum" role="tabpanel" aria-labelledby="tab-forum">
+  <div class="plabel">Post · Fórum</div>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><div class="sb-r"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="sc">
+      <!-- Header -->
+      <div style="padding:12px 16px 8px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:20px;color:var(--t1);cursor:pointer">‹</span>
+        <span style="font-size:16px;font-weight:800;color:var(--t1)">Post</span>
+      </div>
+
+      <div class="fd-header">
+        <div class="av a44" style="background:rgba(231,76,60,.18);color:#e74c3c">V</div>
+        <div class="fd-user">
+          <div class="fd-name">Victoria <span class="chip cgold" style="font-size:9px;margin-left:3px">🔦 Farol</span></div>
+          <div class="fd-time">Hoje · 07:23 · U.GO Treino</div>
+        </div>
+        <button class="btn btout" style="font-size:11px;padding:6px 12px">Seguir</button>
+      </div>
+
+      <div class="fd-img">🧘‍♀️<div style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:999px;font-size:10px;font-weight:700;color:#fff">🏋️ U.GO Treino</div></div>
+
+      <div class="fd-body">
+        <div class="fd-title">Treino em casa — Dia 24</div>
+        <div class="fd-txt">Yoga matinal + 30 min de corrida leve. Parece pouco, mas consistência é tudo. Quem tá junto hoje? Vou deixar a missão aberta para o grupo! 🔥</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+          <span class="chip co">#treino</span><span class="chip cg">#consistência</span><span class="chip cb">#yoga</span>
+        </div>
+      </div>
+
+      <!-- Stats do perfil -->
+      <div class="fd-stats">
+        <div class="fdstat"><div class="fdsv">24</div><div class="fdsl">Check-ins</div></div>
+        <div class="fdstat"><div class="fdsv">24</div><div class="fdsl">Dias Ativos</div></div>
+        <div class="fdstat"><div class="fdsv" style="color:var(--gold)">🥇</div><div class="fdsl">Liga Ouro</div></div>
+        <div class="fdstat"><div class="fdsv" style="color:var(--blue)">36</div><div class="fdsl">Kudos</div></div>
+      </div>
+
+      <!-- Calendário simplificado -->
+      <div style="margin:0 16px 12px;background:var(--surface);border-radius:16px;padding:14px 15px;border:1px solid var(--subtle)">
+        <div style="font-size:10px;font-weight:800;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">📅 Histórico · Março 2025</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center">
+          <div style="font-size:9px;font-weight:700;color:var(--t3)">D</div><div style="font-size:9px;font-weight:700;color:var(--t3)">S</div><div style="font-size:9px;font-weight:700;color:var(--t3)">T</div><div style="font-size:9px;font-weight:700;color:var(--t3)">Q</div><div style="font-size:9px;font-weight:700;color:var(--t3)">Q</div><div style="font-size:9px;font-weight:700;color:var(--t3)">S</div><div style="font-size:9px;font-weight:700;color:var(--t3)">S</div>
+          ${[...Array(31)].map((_,i)=>`<div style="width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;margin:0 auto;${i<24?'background:var(--grad-o);color:#fff':i===24?'background:var(--orange);color:#fff;box-shadow:0 0 8px var(--orange-glow)':'color:var(--t3)'}">${i+1}</div>`).join('')}
+        </div>
+      </div>
+
+      <!-- Ações -->
+      <div style="display:flex;gap:12px;padding:0 16px;margin-bottom:14px">
+        <button class="btn bto" style="flex:1">❤️ Curtir · 34</button>
+        <button class="btn btg" style="flex:1">💬 Comentar · 12</button>
+        <button class="btn btout">👏 Kudos</button>
+      </div>
+
+      <!-- Comentários -->
+      <div class="stitle" style="padding-top:4px">💬 Comentários</div>
+      <div class="comment">
+        <div class="av a32" style="background:var(--blue-sub);color:var(--blue)">Ca</div>
+        <div><div class="cuser">Carles <span style="font-size:9px;font-weight:600;color:var(--t3)">· 12min</span></div><div class="ctxt">Que inspiração! Fiz academia hoje cedo também 💪</div></div>
+      </div>
+      <div class="comment">
+        <div class="av a32" style="background:var(--green-sub);color:var(--green)">M</div>
+        <div><div class="cuser">Marina <span style="font-size:9px;font-weight:600;color:var(--t3)">· 8min</span></div><div class="ctxt">Você é o motivo de eu não ter desistido semana passada, obrigada 🙏</div></div>
+      </div>
+      <div class="comment">
+        <div class="av a32" style="background:var(--orange-subtle);color:var(--orange)">C</div>
+        <div><div class="cuser" style="color:var(--orange)">Você <span style="font-size:9px;font-weight:600;color:var(--t3)">· agora</span></div><div class="ctxt">Demais! Me motiva muito ver isso aqui ❤️</div></div>
+      </div>
+
+      <!-- Input comentário -->
+      <div class="msgcard" style="margin-top:10px">
+        <div class="msgrow" style="padding-top:0;border-top:none">
+          <div class="av a32" style="border:1px solid var(--orange)">C</div>
+          <input class="msginp" placeholder="Adicionar comentário..." />
+          <button class="msgsend">➤</button>
+        </div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <div class="bnav">
+      <div class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+      <div class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg><span>Órbita</span></div>
+      <div class="fab"><svg viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Universos</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg><span>Perfil</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     4. ESPELHO
+══════════════════════════════════ -->
+<div class="pw" id="pw-espelho" role="tabpanel" aria-labelledby="tab-espelho">
+  <div class="plabel">Espelho · 1:1</div>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><div class="sb-r"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="sc">
+      <div style="padding:14px 16px 0;display:flex;align-items:center;gap:10px">
+        <span style="font-size:20px;cursor:pointer;color:var(--t1)">‹</span>
+        <span style="font-size:16px;font-weight:800;color:var(--t1)">Meu Espelho</span>
+      </div>
+      <div class="edh">
+        <div class="edavs">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+            <div class="av a60" style="border:3px solid var(--orange)">C</div>
+            <div style="font-size:11px;font-weight:800;color:var(--orange)">Você</div>
+          </div>
+          <div class="edvs">🪞</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+            <div class="av a60" style="border:3px solid var(--blue);background:var(--blue-sub);color:var(--blue)">R</div>
+            <div style="font-size:11px;font-weight:800;color:var(--blue)">Rafaela</div>
+          </div>
+        </div>
+        <div class="edtitle">Ciclo de 28 dias</div>
+        <div class="edsub">Sonho: Saúde e energia diária</div>
+        <div class="edpill">⏱ Faltam 16 dias</div>
+      </div>
+
+      <div class="dualcard">
+        <div class="dualtitle">Streak compartilhado</div>
+        <div class="dualrow"><div class="duallbl me">Você</div><div style="flex:1"><div class="pt"><div class="pf" style="width:70%"></div></div></div><div class="dualval me">🔥 34</div></div>
+        <div class="dualrow"><div class="duallbl them">Rafaela</div><div style="flex:1"><div class="pt"><div class="pf b" style="width:78%"></div></div></div><div class="dualval them">🔥 36</div></div>
+      </div>
+
+      <div class="sr">
+        <div class="sc2"><div class="sv">18</div><div class="sl">Suas tarefas</div></div>
+        <div class="sc2"><div class="sv b">22</div><div class="sl">Tarefas dela</div></div>
+        <div class="sc2"><div class="sv g">2×</div><div class="sl">Freeze rest.</div></div>
+      </div>
+
+      <!-- Streak semanal -->
+      <div style="margin:10px 16px 0;background:var(--surface);border-radius:16px;padding:13px 14px;border:1px solid var(--subtle)">
+        <div class="strrow"><div class="strbadge">🔥 Streak</div><div class="strcnt">Semana 2</div></div>
+        <div class="strdays">
+          <div class="sday"><div class="sdlbl">Seg</div><div class="sc3 done">✓</div></div>
+          <div class="sday"><div class="sdlbl">Ter</div><div class="sc3 done">✓</div></div>
+          <div class="sday"><div class="sdlbl">Qua</div><div class="sc3 done">✓</div></div>
+          <div class="sday"><div class="sdlbl">Qui</div><div class="sc3 today">→</div></div>
+          <div class="sday"><div class="sdlbl">Sex</div><div class="sc3 fut">○</div></div>
+          <div class="sday"><div class="sdlbl">Sáb</div><div class="sc3 fut">○</div></div>
+          <div class="sday"><div class="sdlbl">Dom</div><div class="sc3 fut">○</div></div>
+        </div>
+      </div>
+
+      <div class="hugo" style="margin-top:10px"><div class="hav">🤖</div><div><div class="hlbl">HUGO · Insight</div><div class="htxt">Quando Rafaela te cobra, você completa 87% das tarefas. Sem cobrança: 54%. Seu Espelho está funcionando! 📊</div></div></div>
+
+      <div class="stitle" style="padding-top:12px">💬 Mensagens</div>
+      <div class="msgcard">
+        <div class="msglist">
+          <div class="mb them">Vou treinar mesmo com chuva. E você? 💪</div>
+          <div class="mb me">Academia às 18h com certeza! 🔥</div>
+          <div class="mb them">Boa! Tô na frente no streak mas hoje você empata 😄</div>
+          <div class="mb me">Aceito o desafio! Missão de hoje: ✅</div>
+        </div>
+        <div class="msgrow"><input class="msginp" placeholder="Responder para Rafaela..." /><button class="msgsend">➤</button></div>
+      </div>
+
+      <div style="display:flex;gap:9px;margin:10px 16px 16px">
+        <button class="btnfull" style="margin:0;flex:1;padding:13px;font-size:13px">✓ Check-in hoje</button>
+        <button class="btn btg" style="padding:13px;border-radius:14px;font-size:12px">🛡 Freeze</button>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+      <div class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg><span>Órbita</span></div>
+      <div class="fab"><svg viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Universos</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg><span>Perfil</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     5. CONSTELAÇÃO
+══════════════════════════════════ -->
+<div class="pw" id="pw-const" role="tabpanel" aria-labelledby="tab-const">
+  <div class="plabel">Constelação · Detalhe</div>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><div class="sb-r"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="sc">
+      <div style="padding:14px 16px 0;display:flex;align-items:center;gap:10px">
+        <span style="font-size:20px;cursor:pointer;color:var(--t1)">‹</span>
+        <span style="font-size:16px;font-weight:800;color:var(--t1)">Constelação</span>
+        <div class="chip cb" style="margin-left:auto">5 dias restantes</div>
+      </div>
+
+      <div class="constd-hero">
+        <div class="constd-title">🚀 Sprint de Foco</div>
+        <div class="constd-sub">7 pessoas · Semana 2 de 3 · Criada pelo HUGO</div>
+        <div class="cavs" style="margin-bottom:0">
+          <div class="cav" style="background:#e74c3c;width:34px;height:34px;font-size:12px">A</div>
+          <div class="cav" style="background:#3498db;width:34px;height:34px;font-size:12px">B</div>
+          <div class="cav" style="background:#2ecc71;width:34px;height:34px;font-size:12px">C</div>
+          <div class="cav" style="background:var(--orange);width:34px;height:34px;font-size:12px;border:2px solid var(--gold)">C</div>
+          <div class="cav" style="background:#9b59b6;width:34px;height:34px;font-size:12px">D</div>
+          <div class="cav" style="background:#f39c12;width:34px;height:34px;font-size:12px">E</div>
+          <div class="cav" style="background:#1abc9c;width:34px;height:34px;font-size:12px">F</div>
+        </div>
+      </div>
+
+      <!-- Missão do dia -->
+      <div class="mission-card">
+        <div class="mc-lbl">🎯 Missão de hoje · HUGO</div>
+        <div class="mc-title">Bloco de foco sem interrupção</div>
+        <div class="mc-desc">Bloqueie 90 minutos sem notificações. Use o Pomodoro do U.GO e registre o que você conseguiu ao final.</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="mc-xp">⚡ +80 XP</div>
+          <div class="chip cb" style="font-size:10px">5 de 7 completaram</div>
+        </div>
+      </div>
+
+      <!-- Progresso do grupo -->
+      <div class="stitle" style="padding-top:4px">📊 Progresso do Grupo</div>
+      <div class="progcard">
+        <div class="pc-title">Tarefas completadas esta semana</div>
+        <div class="pc-row"><div class="pcrname" style="color:var(--orange);font-weight:800">Você</div><div class="pcr"><div class="pt"><div class="pf" style="width:72%"></div></div></div><div class="pcrval">18</div></div>
+        <div class="pc-row"><div class="pcrname">Ana</div><div class="pcr"><div class="pt"><div class="pf b" style="width:88%"></div></div></div><div class="pcrval" style="color:var(--blue)">22</div></div>
+        <div class="pc-row"><div class="pcrname">Bruno</div><div class="pcr"><div class="pt"><div class="pf g" style="width:64%"></div></div></div><div class="pcrval" style="color:var(--green)">16</div></div>
+        <div class="pc-row"><div class="pcrname">Carla</div><div class="pcr"><div class="pt"><div class="pf" style="width:56%"></div></div></div><div class="pcrval">14</div></div>
+        <div class="pc-row"><div class="pcrname">Diego</div><div class="pcr"><div class="pt"><div class="pf b" style="width:40%"></div></div></div><div class="pcrval" style="color:var(--blue)">10</div></div>
+      </div>
+
+      <!-- HUGO insight -->
+      <div class="hugo"><div class="hav">🤖</div><div><div class="hlbl">HUGO · Grupo</div><div class="htxt">Faltam 5 dias. Se o grupo mantiver o ritmo, vocês vão superar a meta em 20%. Bruno está travado — alguém quer mandar uma mensagem de apoio? 💙</div></div></div>
+
+      <!-- Chat do grupo -->
+      <div class="stitle" style="padding-top:12px">💬 Chat do Grupo</div>
+      <div class="msgcard">
+        <div class="msglist">
+          <div class="mb them" style="background:rgba(74,144,217,.12);color:var(--t1)">Que missão difícil hoje! Mas consegui 🎉 — Ana</div>
+          <div class="mb them" style="background:var(--raised)">Alguém mais travou no começo? — Bruno</div>
+          <div class="mb me">Também travei, mas depois de 10 min flui! 💪</div>
+        </div>
+        <div class="msgrow"><input class="msginp" placeholder="Mensagem para o grupo..." /><button class="msgsend">➤</button></div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <div class="bnav">
+      <div class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+      <div class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg><span>Órbita</span></div>
+      <div class="fab"><svg viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Universos</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg><span>Perfil</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     6. FAROL
+══════════════════════════════════ -->
+<div class="pw" id="pw-farol" role="tabpanel" aria-labelledby="tab-farol">
+  <div class="plabel">Farol · Mentoria</div>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><div class="sb-r"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="sc">
+      <div style="padding:14px 16px 0;display:flex;align-items:center;gap:10px">
+        <span style="font-size:20px;cursor:pointer;color:var(--t1)">‹</span>
+        <span style="font-size:16px;font-weight:800;color:var(--t1)">Farol</span>
+      </div>
+
+      <!-- Hero Farol -->
+      <div style="padding:20px 16px 14px;text-align:center">
+        <div style="font-size:32px;margin-bottom:10px">🔦</div>
+        <div style="font-size:18px;font-weight:900;color:var(--t1);margin-bottom:4px">Você pode ser um Farol</div>
+        <div style="font-size:12px;font-weight:600;color:var(--t2);line-height:1.5">O HUGO identificou que você completou jornadas que outras pessoas estão começando agora.</div>
+      </div>
+
+      <!-- HUGO proposta -->
+      <div class="hugo"><div class="hav">🤖</div><div><div class="hlbl">HUGO · Proposta</div><div class="htxt">Marina começou "Mudar de Carreira" há 3 dias. Você passou exatamente por isso há 60 dias. Quer ser o Farol dela por 2 semanas? São só 3 perguntas por semana — você decide quando responder. 🌟</div></div></div>
+
+      <!-- Marina card -->
+      <div class="stitle" style="padding-top:14px">👤 Quem você ajudaria</div>
+      <div style="margin:0 16px 12px;background:var(--surface);border-radius:16px;padding:15px;border:1px solid rgba(255,215,0,0.18)">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div class="av a52" style="background:var(--green-sub);color:var(--green)">Ma</div>
+          <div>
+            <div style="font-size:15px;font-weight:800;color:var(--t1)">Marina Costa</div>
+            <div style="font-size:12px;font-weight:600;color:var(--t2);margin-bottom:5px">Começou há 3 dias · 🔥 3 dias streak</div>
+            <div class="chip co">Mudar de Carreira</div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--t2);line-height:1.5;font-style:italic;padding:9px 12px;background:rgba(255,255,255,.03);border-radius:10px">"Estou tentando sair de advogada para UX Design mas não sei nem por onde começar..."</div>
+      </div>
+
+      <!-- Como funciona -->
+      <div class="stitle" style="padding-top:4px">✨ Como funciona</div>
+      <div style="margin:0 16px 12px;background:var(--surface);border-radius:16px;padding:14px 15px;border:1px solid var(--subtle)">
+        <div class="hpf" style="margin-bottom:8px"><span class="hpfi">📅</span><div><div style="font-size:12px;font-weight:700;color:var(--t1)">2 semanas</div><div style="font-size:11px;font-weight:600;color:var(--t2)">Duração do ciclo de Farol</div></div></div>
+        <div class="hpf" style="margin-bottom:8px"><span class="hpfi">❓</span><div><div style="font-size:12px;font-weight:700;color:var(--t1)">3 perguntas/semana</div><div style="font-size:11px;font-weight:600;color:var(--t2)">Curadas pelo HUGO, você responde quando puder</div></div></div>
+        <div class="hpf" style="margin-bottom:8px"><span class="hpfi">⚡</span><div><div style="font-size:12px;font-weight:700;color:var(--t1)">+150 XP de Mentoria</div><div style="font-size:11px;font-weight:600;color:var(--t2)">Por ciclo completo + badge exclusivo</div></div></div>
+        <div class="hpf"><span class="hpfi">🔄</span><div><div style="font-size:12px;font-weight:700;color:var(--t1)">Rotativo e sem pressão</div><div style="font-size:11px;font-weight:600;color:var(--t2)">Após 2 semanas, o ciclo encerra automaticamente</div></div></div>
+      </div>
+
+      <!-- Perguntas preview -->
+      <div class="stitle" style="padding-top:4px">📋 Perguntas desta semana</div>
+      <div style="margin:0 16px 12px;display:flex;flex-direction:column;gap:8px">
+        <div style="background:var(--surface);border-radius:12px;padding:12px 14px;border:1px solid var(--subtle)">
+          <div style="font-size:10px;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Pergunta 1 de 3</div>
+          <div style="font-size:13px;font-weight:700;color:var(--t1)">Como você deu o primeiro passo concreto? O que fez primeiro?</div>
+        </div>
+        <div style="background:var(--surface);border-radius:12px;padding:12px 14px;border:1px solid var(--subtle);opacity:.5">
+          <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px">Pergunta 2 · Desbloqueada em 3 dias</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:9px;margin:0 16px 16px">
+        <button class="btnfull" style="margin:0;flex:1;padding:13px;font-size:13px">🔦 Aceitar ser Farol</button>
+        <button class="btn btg" style="padding:13px;border-radius:14px;font-size:12px;white-space:nowrap">Agora não</button>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+      <div class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg><span>Órbita</span></div>
+      <div class="fab"><svg viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Universos</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg><span>Perfil</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     7. PERFIL DO COLEGA
+══════════════════════════════════ -->
+<div class="pw" id="pw-perfil" role="tabpanel" aria-labelledby="tab-perfil">
+  <div class="plabel">Perfil do Colega</div>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><div class="sb-r"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="sc">
+      <div class="prof-hero">
+        <span class="prof-back">‹</span>
+        <div class="prof-follow"><button class="btn bto">+ Seguindo</button></div>
+        <div class="av a60" style="border:3px solid var(--orange);background:rgba(231,76,60,.15);color:#e74c3c">V</div>
+        <div class="prof-name">Victoria Silva</div>
+        <div class="prof-sub">@victoria · U.GO · Treino · <span class="chip cgold" style="font-size:9px">🔦 Farol</span></div>
+        <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+          <span class="chip co">Saúde</span><span class="chip cb">Foco</span><span class="chip cg">Consistência</span>
+        </div>
+        <div class="prof-stats" style="width:100%;background:var(--surface);border-radius:14px;margin-top:8px">
+          <div class="pstat"><div class="psv">87</div><div class="psl">Desafios</div></div>
+          <div class="pstat"><div class="psv">34</div><div class="psl">Seguidores</div></div>
+          <div class="pstat"><div class="psv" style="color:var(--gold)">1.240</div><div class="psl">XP Semana</div></div>
+        </div>
+      </div>
+
+      <!-- XP bar dele -->
+      <div class="xpbar" style="margin-top:0">
+        <div class="xph"><div class="xplbl">⚡ Nível 9 · Mestre do Foco</div><div class="xpval">890 / 1000 XP</div></div>
+        <div class="xptrack"><div class="xpfill" style="width:89%"></div><div class="xpdot" style="right:11%"></div></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="sr">
+        <div class="sc2"><div class="sv">🔥 127</div><div class="sl">Streak</div></div>
+        <div class="sc2"><div class="sv g">42.580</div><div class="sl">XP Total</div></div>
+        <div class="sc2"><div class="sv b">#1</div><div class="sl">Liga</div></div>
+      </div>
+
+      <!-- Badges -->
+      <div class="stitle">🏅 Conquistas</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 16px 14px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;background:var(--surface);border-radius:12px;border:1px solid var(--subtle)">
+          <div style="font-size:22px">💎</div><div style="font-size:9px;font-weight:700;color:var(--gold);text-align:center">100 dias</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;background:var(--surface);border-radius:12px;border:1px solid var(--subtle)">
+          <div style="font-size:22px">🏆</div><div style="font-size:9px;font-weight:700;color:var(--orange);text-align:center">Top 1</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;background:var(--surface);border-radius:12px;border:1px solid var(--subtle)">
+          <div style="font-size:22px">🔦</div><div style="font-size:9px;font-weight:700;color:var(--yellow);text-align:center">Farol</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;background:var(--surface);border-radius:12px;border:1px solid var(--subtle);opacity:.4">
+          <div style="font-size:22px">👑</div><div style="font-size:9px;font-weight:700;color:var(--t3);text-align:center">Fundador</div>
+        </div>
+      </div>
+
+      <!-- Posts dela -->
+      <div class="stitle" style="padding-top:0">📸 Posts recentes</div>
+      <div class="post">
+        <div class="posth">
+          <div class="av a36" style="background:rgba(231,76,60,.15);color:#e74c3c">V</div>
+          <div class="postinfo"><div class="postu">Victoria</div><div class="postt">Hoje · 07:23</div></div>
+        </div>
+        <div class="postimg">🧘‍♀️</div>
+        <div class="postbody"><div class="posttitle">Treino em casa — dia 24</div><div class="posttxt">Yoga matinal + corrida leve. Quem tá junto? 🔥</div></div>
+        <div class="postact"><div class="pa liked">❤️ 34</div><div class="pa">💬 12</div></div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <div class="bnav">
+      <div class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg><span>Órbita</span></div>
+      <div class="fab"><svg viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+      <div class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Universos</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg><span>Perfil</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     8. CRIAR UNIVERSO
+══════════════════════════════════ -->
+<div class="pw" id="pw-criar" role="tabpanel" aria-labelledby="tab-criar">
+  <div class="plabel">Criar Universo</div>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><div class="sb-r"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="sc">
+      <div style="padding:16px 16px 14px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:20px;cursor:pointer;color:var(--t1)">‹</span>
+        <div><div style="font-size:18px;font-weight:900;color:var(--t1)">Criar Universo</div><div style="font-size:11px;font-weight:600;color:var(--t2)">Qualquer pessoa pode criar</div></div>
+      </div>
+
+      <div class="igrp"><div class="ilbl">Nome do Universo</div><input class="ifield" value="Inglês em 90 Dias" placeholder="Ex: Inglês em 90 dias" /></div>
+      <div class="igrp"><div class="ilbl">Ícone</div></div>
+      <div class="emoji-row"><div class="emopt on">📚</div><div class="emopt">🏋️</div><div class="emopt">🧘</div><div class="emopt">💼</div><div class="emopt">🎯</div><div class="emopt">🌱</div><div class="emopt">🚀</div><div class="emopt">❤️</div><div class="emopt">🎨</div><div class="emopt">💡</div></div>
+      <div class="igrp"><div class="ilbl">Descrição (280 car.)</div><textarea class="ifield" rows="2" placeholder="Do que se trata?">Para quem quer aprender inglês do zero ao avançado em 90 dias com consistência e imersão.</textarea></div>
+
+      <div class="igrp"><div class="ilbl">Acesso</div></div>
+      <div class="trow"><div class="topt">Aberto</div><div class="topt on">Pago</div><div class="topt">Privado</div></div>
+
+      <div class="paid-note"><div class="pn1">💳 Universo Pago — Stripe + PIX</div><div class="pn2">Você define o valor depois de criar. O U.GO processa o pagamento internamente.</div></div>
+
+      <div class="hugo-prev">
+        <div class="hplbl">🤖 HUGO cuida por você automaticamente</div>
+        <div class="hpf"><span class="hpfi">🪞</span><span class="hpft">Parear membros como Espelhos</span></div>
+        <div class="hpf"><span class="hpfi">✨</span><span class="hpft">Criar Constelações por afinidade</span></div>
+        <div class="hpf"><span class="hpfi">🎯</span><span class="hpft">Gerar missões diárias contextuais</span></div>
+        <div class="hpf"><span class="hpfi">📊</span><span class="hpft">Alertar sobre membros em risco</span></div>
+        <div class="hpf"><span class="hpfi">🔦</span><span class="hpft">Identificar Faróis e mentorados</span></div>
+      </div>
+
+      <button class="btnfull" style="margin-bottom:16px">✨ Criar Universo</button>
+    </div>
+    <div class="bnav">
+      <div class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg><span>Órbita</span></div>
+      <div class="fab"><svg viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+      <div class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Universos</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg><span>Perfil</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     9. DESCOBRIR
+══════════════════════════════════ -->
+<div class="pw" id="pw-descobrir" role="tabpanel" aria-labelledby="tab-descobrir">
+  <div class="plabel">Descobrir Universos</div>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><div class="sb-r"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="sc">
+      <div style="padding:16px 16px 4px">
+        <div style="font-size:22px;font-weight:900;color:var(--t1)">Descobrir 🔭</div>
+        <div style="font-size:12px;font-weight:600;color:var(--t2);margin-top:2px">HUGO escolheu para você</div>
+      </div>
+      <div class="searchbar"><span>🔍</span><span>Buscar tema, nome ou criador...</span></div>
+      <div class="ftabs">
+        <div class="ftab on">✨ Para você</div>
+        <div class="ftab">🔥 Em alta</div>
+        <div class="ftab">💼 Carreira</div>
+        <div class="ftab">🏋️ Saúde</div>
+        <div class="ftab">📚 Aprender</div>
+        <div class="ftab">🌱 Bem-estar</div>
+      </div>
+
+      <div class="hugo"><div class="hav">🤖</div><div><div class="hlbl">HUGO recomenda</div><div class="htxt">Baseado no seu sonho "aprender idiomas", encontrei 3 Universos com pessoas em jornadas parecidas 🎯</div></div></div>
+
+      <div class="stitle" style="padding-top:10px">📚 Para você</div>
+
+      <!-- Card 1 -->
+      <div class="dcard">
+        <div class="dch">
+          <div class="dicon" style="background:var(--blue-sub)">📚</div>
+          <div>
+            <div class="dname">Inglês em 90 Dias</div>
+            <div class="dcreator">por @ProfAnaCosta <span class="ver">✓</span></div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="chip cgold">Pago</span><span class="chip cg">● Muito Ativo</span></div>
+          </div>
+        </div>
+        <div class="ddesc">Do zero ao avançado com imersão diária. HUGO cria missões por nível toda semana. 847 pessoas já transformaram o inglês em hábito.</div>
+        <div class="dfoot"><div class="dstats"><div class="dst">👥 847</div><div class="dst">⚡ 92%</div></div><button class="btn btgold" style="font-size:11px;padding:7px 14px">Ver valor</button></div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="dcard">
+        <div class="dch">
+          <div class="dicon" style="background:var(--orange-subtle)">🚀</div>
+          <div>
+            <div class="dname">Mudar de Carreira</div>
+            <div class="dcreator">por @CoachLucas</div>
+            <div style="display:flex;gap:5px"><span class="chip cg">Aberto</span><span class="chip co">● Ativo</span></div>
+          </div>
+        </div>
+        <div class="ddesc">Para quem quer trocar de área sem abandonar tudo de vez. Constelações de 6 pessoas em jornadas similares com suporte do HUGO.</div>
+        <div class="dfoot"><div class="dstats"><div class="dst">👥 312</div><div class="dst">⚡ 78%</div></div><button class="btn bto" style="font-size:11px;padding:7px 14px">Entrar</button></div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="dcard">
+        <div class="dch">
+          <div class="dicon" style="background:var(--green-sub)">🧘</div>
+          <div>
+            <div class="dname">30 Dias Mindfulness</div>
+            <div class="dcreator">por @MeditaBrasil <span class="ver">✓</span></div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="chip cgold">Pago</span><span class="chip cg">● Ativo</span><span class="chip cb">⏱ 18 dias rest.</span></div>
+          </div>
+        </div>
+        <div class="ddesc">Constelação de 30 dias para criar o hábito de meditação. Espelho + missão diária do HUGO.</div>
+        <div class="dfoot"><div class="dstats"><div class="dst">👥 156</div><div class="dst">⚡ 85%</div></div><button class="btn btgold" style="font-size:11px;padding:7px 14px">Ver valor</button></div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="dcard">
+        <div class="dch">
+          <div class="dicon" style="background:var(--purple-sub)">💼</div>
+          <div>
+            <div class="dname">Dev sem Burnout</div>
+            <div class="dcreator">por @Eduardo_Dev</div>
+            <div style="display:flex;gap:5px"><span class="chip cg">Aberto</span><span class="chip co">● Ativo</span></div>
+          </div>
+        </div>
+        <div class="ddesc">Produtividade sem sacrificar saúde mental. Streaks de foco + check-ins de humor + suporte da comunidade.</div>
+        <div class="dfoot"><div class="dstats"><div class="dst">👥 521</div><div class="dst">⚡ 71%</div></div><button class="btn bto" style="font-size:11px;padding:7px 14px">Entrar</button></div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <div class="bnav">
+      <div class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg><span>Órbita</span></div>
+      <div class="fab"><svg viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+      <div class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Universos</span></div>
+      <div class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg><span>Perfil</span></div>
+    </div>
+  </div>
+</div>
+
+</main><!-- /conteudo-demo -->
+</div><!-- /web-shell -->
+
+<footer class="web-footer">
+  <span>© 2026 U.GO — Interactive demo · Illustrative content only · Not a production release</span>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var map={home:'pw-home',universo:'pw-universo',forum:'pw-forum',espelho:'pw-espelho',const:'pw-const',farol:'pw-farol',perfil:'pw-perfil',criar:'pw-criar',descobrir:'pw-descobrir'};
+var tabOrder=['home','universo','forum','espelho','const','farol','perfil','criar','descobrir'];
+var tabAnnounce={home:'Início',universo:'Universo',forum:'Post e fórum',espelho:'Espelho',const:'Constelação',farol:'Farol',perfil:'Perfil',criar:'Criar universo',descobrir:'Descobrir universos'};
+
+function safeFocus(el){
+  if(!el||typeof el.focus!=='function')return;
+  try{el.focus({preventScroll:true});}catch(e1){try{el.focus();}catch(e2){}}
+}
+function scrollPanelIfNeeded(active){
+  var phone=active&&active.querySelector&&active.querySelector('.phone');
+  if(!phone)return;
+  try{
+    if(typeof window.matchMedia!=='function'){phone.scrollIntoView();return;}
+    if(!window.matchMedia('(max-width:767px)').matches)return;
+    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    phone.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+  }catch(err){try{phone.scrollIntoView();}catch(err2){}}
+}
+
+Object.keys(map).forEach(function(key){
+  var el=document.getElementById(map[key]);
+  if(el)el.setAttribute('aria-hidden',key==='home'?'false':'true');
+});
+
+window.show=function(id,el){
+  if(!map[id])return;
+  Object.keys(map).forEach(function(key){
+    var panel=document.getElementById(map[key]);
+    if(!panel)return;
+    var on=key===id;
+    panel.classList.toggle('on',on);
+    panel.setAttribute('aria-hidden',on?'false':'true');
+  });
+  var pills=document.querySelectorAll('.snav .pill');
+  for(var p=0;p<pills.length;p++){
+    var node=pills[p];
+    var on=node.getAttribute('data-screen')===id;
+    node.classList.toggle('on',on);
+    node.setAttribute('aria-selected',on?'true':'false');
+    node.setAttribute('tabindex',on?'0':'-1');
+  }
+  safeFocus(el);
+  var active=document.getElementById(map[id]);
+  var sc=active&&active.querySelector('.sc');
+  if(sc)sc.scrollTop=0;
+  var live=document.getElementById('tabLive');
+  if(live&&tabAnnounce[id])live.textContent='Seção: '+tabAnnounce[id];
+  window.requestAnimationFrame(function(){scrollPanelIfNeeded(active);});
+};
+
+var snav=document.querySelector('.snav');
+if(snav)snav.addEventListener('keydown',function(e){
+  var cur=document.querySelector('.snav .pill.on');
+  cur=cur&&cur.getAttribute('data-screen');
+  if(!cur)return;
+  var i=tabOrder.indexOf(cur);
+  if(i<0)return;
+  var next=-1;
+  var id;
+  if(e.key==='Home'){e.preventDefault();id=tabOrder[0];}
+  else if(e.key==='End'){e.preventDefault();id=tabOrder[tabOrder.length-1];}
+  else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();next=(i+1)%tabOrder.length;}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();next=(i-1+tabOrder.length)%tabOrder.length;}
+  if(id){
+    var t=document.getElementById('tab-'+id);
+    if(t)window.show(id,t);
+    return;
+  }
+  if(next>=0){
+    id=tabOrder[next];
+    var tab=document.getElementById('tab-'+id);
+    if(tab)window.show(id,tab);
+  }
+});
+
+// ── Atalhos 1-9 ──
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.isContentEditable)return;
+  var n=parseInt(e.key,10);
+  if(n>=1&&n<=9&&n<=tabOrder.length){
+    e.preventDefault();
+    var id=tabOrder[n-1];
+    var tab=document.getElementById('tab-'+id);
+    if(tab)window.show(id,tab);
+    stopTour();
+  }
+});
+
+// ── Auto-tour ──
+var tourTimer=null;
+var tourProgress=null;
+var tourIdx=0;
+var tourRunning=false;
+var TOUR_INTERVAL=6000;
+var TOUR_TICK=50;
+var tourBtn=document.getElementById('tourBtn');
+var tourFill=document.getElementById('tourFill');
+
+function startTour(){
+  tourRunning=true;tourIdx=0;
+  if(tourBtn)tourBtn.classList.add('active');
+  if(tourBtn)tourBtn.textContent='■ Parar tour';
+  advanceTour();
+}
+function stopTour(){
+  tourRunning=false;
+  clearInterval(tourTimer);clearInterval(tourProgress);
+  tourTimer=null;tourProgress=null;
+  if(tourFill)tourFill.style.width='0';
+  if(tourBtn)tourBtn.classList.remove('active');
+  if(tourBtn)tourBtn.textContent='▶ Auto-tour';
+}
+function advanceTour(){
+  if(!tourRunning)return;
+  var id=tabOrder[tourIdx%tabOrder.length];
+  var tab=document.getElementById('tab-'+id);
+  if(tab)window.show(id,tab);
+  var elapsed=0;
+  clearInterval(tourProgress);
+  tourProgress=setInterval(function(){
+    elapsed+=TOUR_TICK;
+    var pct=Math.min(100,elapsed/TOUR_INTERVAL*100);
+    if(tourFill)tourFill.style.width=pct+'%';
+  },TOUR_TICK);
+  clearInterval(tourTimer);
+  tourTimer=setTimeout(function(){
+    tourIdx++;
+    if(tourIdx>=tabOrder.length){stopTour();return;}
+    advanceTour();
+  },TOUR_INTERVAL);
+}
+if(tourBtn)tourBtn.addEventListener('click',function(){tourRunning?stopTour():startTour();});
+
+// ── Fullscreen ──
+var fsBtn=document.getElementById('fsBtn');
+if(fsBtn)fsBtn.addEventListener('click',function(){
+  try{
+    if(!document.fullscreenElement&&!document.webkitFullscreenElement){
+      var el=document.documentElement;
+      if(el.requestFullscreen)el.requestFullscreen();
+      else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    }else{
+      if(document.exitFullscreen)document.exitFullscreen();
+      else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+    }
+  }catch(err){}
+});
+
+// ── Contadores animados ──
+function animateCounters(){
+  var els=document.querySelectorAll('.sv');
+  for(var i=0;i<els.length;i++){
+    (function(el){
+      var text=el.textContent.trim();
+      var match=text.match(/(\D*?)(\d[\d.,]*)(.*)/);
+      if(!match)return;
+      var prefix=match[1],numStr=match[2],suffix=match[3];
+      var target=parseFloat(numStr.replace(/[.,]/g,''));
+      if(isNaN(target)||target===0)return;
+      var sep=numStr.indexOf('.')>-1?'.':numStr.indexOf(',')>-1?',':'';
+      var start=0;var duration=700;var startTime=null;
+      function step(ts){
+        if(!startTime)startTime=ts;
+        var p=Math.min(1,(ts-startTime)/duration);
+        var ease=1-Math.pow(1-p,3);
+        var cur=Math.round(ease*target);
+        var formatted=sep?cur.toLocaleString('pt-BR'):String(cur);
+        el.textContent=prefix+formatted+suffix;
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })(els[i]);
+  }
+}
+animateCounters();
+
+// ── Splash removal ──
+var splash=document.getElementById('splash');
+if(splash)setTimeout(function(){splash.remove();},1700);
+
+// ── Touch detection ──
+if('ontouchstart' in window)document.body.classList.add('touch');
+
+var themeKey='orbita-theme';
+var meta=document.getElementById('metaTheme');
+var saved=typeof localStorage!=='undefined'?localStorage.getItem(themeKey):null;
+if(saved==='dark'||saved==='light')document.documentElement.setAttribute('data-theme',saved);
+var btn=document.getElementById('themeBtn');
+function syncTheme(){
+  if(!btn)return;
+  var t=document.documentElement.getAttribute('data-theme')||'light';
+  btn.textContent=t==='light'?'Tema escuro':'Tema claro';
+  if(meta)meta.setAttribute('content',t==='light'?'#ebeef5':'#0a0a12');
+}
+if(btn){
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='light'?'dark':'light';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem(themeKey,next);}catch(e){}
+    syncTheme();
+  });
+}
+syncTheme();
+})();
+</script>
+</body>
+</html>
